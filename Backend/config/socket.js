@@ -4,12 +4,12 @@ import crypto from 'crypto';
 const users = new Map();
 
 export default function setupSocket(server) {
-    const io = new Server(server, {
-        cors: {
-            origin: "*",
-            methods: ["GET", "POST"]
-        }
-    });
+  const io = new Server(server, {
+    cors: {
+        origin: "https://real-time-chat-application-cyan.vercel.app",
+        methods: ["GET", "POST"],
+    },
+});
 
     io.on('connection', (socket) => {
         console.log(`Socket connected: ${socket.id}`);
