@@ -14,7 +14,8 @@ export default function App() {
     }, [theme]);
 
     useEffect(() => {
-        const handleConnect = () => setIsConnected(true);
+        setIsConnected(socket.connected);
+    const handleConnect = () => setIsConnected(true);
         const handleDisconnect = () => setIsConnected(false);
 
         socket.on('connect', handleConnect);
